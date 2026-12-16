@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧩 Abadi718 Morphe Patches
+# 🧩 Abadi Patches
 
 Custom [Morphe](https://morphe.software) patches for Android apps.
 

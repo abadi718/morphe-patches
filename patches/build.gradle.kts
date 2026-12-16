@@ -14,7 +14,7 @@ group = "com.abadi718"
 
 patches {
     about {
-        name = "Abadi718 Morphe Patches"
+        name = "Abadi Patches"
         description = "Custom Morphe patches"
         source = "https://github.com/abadi718/morphe-patches.git"
         author = "abadi718"
