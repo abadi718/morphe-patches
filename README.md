@@ -28,7 +28,7 @@ Custom [Morphe](https://morphe.software) patches for Android apps.
 ## 🩹 Available Patches
 
 <!-- PATCHES_START -->
-> **[v1.1.1](https://github.com/abadi718/morphe-patches/releases/tag/v1.1.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.2](https://github.com/abadi718/morphe-patches/releases/tag/v1.1.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

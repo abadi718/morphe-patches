@@ -1,3 +1,9 @@
+## [1.1.2](https://github.com/abadi718/morphe-patches/compare/v1.1.1...v1.1.2) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* shorten patch bundle name to Abadi Patches ([5d18148](https://github.com/abadi718/morphe-patches/commit/5d18148123c61623ded8435cd3c17987d9b351ad))
+
 ## [1.1.1](https://github.com/abadi718/morphe-patches/compare/v1.1.0...v1.1.1) (2026-12-16)
 
 ### 🐛 Bug Fixes
