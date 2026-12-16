@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/abadi718/morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-16)
+
+### ✨ New Features
+
+* add Teams integrity and auth bypass dependency patch ([9bf864e](https://github.com/abadi718/morphe-patches/commit/9bf864e627ba496e1f362598f9776c14d8662deb))
+
 ## [1.0.1](https://github.com/abadi718/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-16)
 
 ### 🐛 Bug Fixes
