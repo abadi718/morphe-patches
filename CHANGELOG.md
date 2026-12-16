@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/abadi718/morphe-patches/compare/v1.1.0...v1.1.1) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* disable MSAL brokered auth to allow WebView sign-in on re-signed APK ([2794c4a](https://github.com/abadi718/morphe-patches/commit/2794c4a0fb6e8b3c9c9cab292deffd5417cfc6a4))
+
 ## [1.1.0](https://github.com/abadi718/morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-16)
 
 ### ✨ New Features
