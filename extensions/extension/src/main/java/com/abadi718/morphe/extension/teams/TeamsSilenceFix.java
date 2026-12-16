@@ -21,6 +21,7 @@ public final class TeamsSilenceFix {
     private static volatile boolean callSilenced = false;
     private static volatile long silencedAtMs = 0L;
     private static volatile WeakReference<Context> contextRef = new WeakReference<>(null);
+    private static volatile WeakReference<Object> soundHandlerRef = new WeakReference<>(null);
 
     private TeamsSilenceFix() {
     }
@@ -32,10 +33,17 @@ public final class TeamsSilenceFix {
         }
     }
 
+    public static void registerSoundHandler(Object handler) {
+        if (handler != null) {
+            soundHandlerRef = new WeakReference<>(handler);
+        }
+    }
+
     public static void onSilence() {
         callSilenced = true;
         silencedAtMs = SystemClock.elapsedRealtime();
         cancelActiveVibration();
+        stopActiveRingtone();
     }
 
     public static void clearSilenced() {
@@ -62,6 +70,16 @@ public final class TeamsSilenceFix {
                 if (v != null) {
                     v.cancel();
                 }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void stopActiveRingtone() {
+        try {
+            Object handler = soundHandlerRef.get();
+            if (handler != null) {
+                handler.getClass().getMethod("stopAll").invoke(handler);
             }
         } catch (Throwable ignored) {
         }

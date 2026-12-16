@@ -20,6 +20,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodRefere
 private const val EXTENSION_CLASS = "Lcom/abadi718/morphe/extension/teams/TeamsSilenceFix;"
 private const val TELECOM_CONNECTION_CLASS = "Lcom/microsoft/skype/teams/calling/telecom/TelecomConnection;"
 private const val PRECALL_SERVICE_CLASS = "Lcom/microsoft/skype/teams/calling/notification/PreCallForegroundService;"
+private const val SOUND_HANDLER_CLASS = "Lcom/microsoft/skype/teams/util/SoundPlayingHandler;"
 
 private val SUPPORTED_VIBRATE_PARAMS = setOf(
     listOf("J"),
@@ -118,6 +119,23 @@ val teamsSilenceFixPatch = bytecodePatch(
                         }
                     }
                 }
+        }
+
+        // 2b. Hook SoundPlayingHandler.play(...) to register handler & block new ringtone playback while silenced.
+        mutableClassDefByOrNull(SOUND_HANDLER_CLASS)?.let { handlerClass ->
+            handlerClass.methods
+                .firstOrNull { it.name == "play" }
+                ?.addInstructions(
+                    0,
+                    """
+                        invoke-static {p0}, $EXTENSION_CLASS->registerSoundHandler(Ljava/lang/Object;)V
+                        invoke-static {}, $EXTENSION_CLASS->isCallSilenced()Z
+                        move-result v0
+                        if-eqz v0, :cond_allow_play
+                        return-void
+                        :cond_allow_play
+                    """.trimIndent(),
+                )
         }
 
         // 3. Redirect Vibrator.vibrate(...) call sites in Teams through TeamsSilenceFix.vibrate(...).
