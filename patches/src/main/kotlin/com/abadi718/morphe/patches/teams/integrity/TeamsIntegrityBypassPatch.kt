@@ -22,6 +22,16 @@ private fun MutableMethod.replaceWithVoidReturn() {
     addInstructions(0, "return-void")
 }
 
+private fun MutableMethod.replaceWithBoxedFalseReturn() {
+    addInstructions(
+        0,
+        """
+            sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+            return-object v0
+        """.trimIndent(),
+    )
+}
+
 private val oneAuthFlagKeys = listOf("oneauthEnabled", "oneauthEnabledSDM")
 
 private val oneAuthFingerprints = oneAuthFlagKeys.map { key ->
@@ -49,14 +59,22 @@ internal val teamsIntegrityBypassPatch = bytecodePatch {
             fp.methodOrNull?.replaceWithBooleanReturn(false)
         }
 
-        // 3. Skip MSAL's runtime APK signature vs redirect_uri verification.
+        // 3. Skip MSAL's runtime APK signature vs redirect_uri verification & disable brokered auth
+        //    (avoids Microsoft Authenticator broker rejecting re-signed APK signature).
         mutableClassDefByOrNull("Lcom/microsoft/identity/client/PublicClientApplicationConfiguration;")
             ?.methods
-            ?.firstOrNull {
-                it.name == "verifyRedirectUriWithAppSignature" &&
-                    it.returnType == "V" &&
-                    it.parameters.isEmpty()
+            ?.let { methods ->
+                methods.firstOrNull {
+                    it.name == "verifyRedirectUriWithAppSignature" &&
+                        it.returnType == "V" &&
+                        it.parameters.isEmpty()
+                }?.replaceWithVoidReturn()
+
+                methods.firstOrNull {
+                    it.name == "getUseBroker" &&
+                        it.returnType == "Ljava/lang/Boolean;" &&
+                        it.parameters.isEmpty()
+                }?.replaceWithBoxedFalseReturn()
             }
-            ?.replaceWithVoidReturn()
     }
 }
