@@ -5,6 +5,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import com.abadi718.morphe.patches.teams.integrity.teamsIntegrityBypassPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
@@ -36,6 +37,8 @@ val teamsSilenceFixPatch = bytecodePatch(
     description = "Stops Microsoft Teams incoming call vibration when silenced via Volume/Power buttons on Samsung One UI.",
 ) {
     extendWith("extensions/extension.mpe")
+
+    dependsOn(teamsIntegrityBypassPatch)
 
     compatibleWith(
         Compatibility(
