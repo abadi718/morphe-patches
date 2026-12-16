@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T11:18:12",
-  "description": "## [1.1.1](https://github.com/abadi718/morphe-patches/compare/v1.1.0...v1.1.1) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* disable MSAL brokered auth to allow WebView sign-in on re-signed APK ([2794c4a](https://github.com/abadi718/morphe-patches/commit/2794c4a0fb6e8b3c9c9cab292deffd5417cfc6a4))",
-  "download_url": "https://github.com/abadi718/morphe-patches/releases/download/v1.1.1/patches-1.1.1.mpp",
+  "created_at": "2026-12-16T12:01:37",
+  "description": "## [1.1.2](https://github.com/abadi718/morphe-patches/compare/v1.1.1...v1.1.2) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* shorten patch bundle name to Abadi Patches ([5d18148](https://github.com/abadi718/morphe-patches/commit/5d18148123c61623ded8435cd3c17987d9b351ad))",
+  "download_url": "https://github.com/abadi718/morphe-patches/releases/download/v1.1.2/patches-1.1.2.mpp",
   "signature_download_url": "",
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
