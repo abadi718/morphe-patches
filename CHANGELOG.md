@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/abadi718/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* remove template example patches and polish README ([a69d41f](https://github.com/abadi718/morphe-patches/commit/a69d41f5d309d6f7def30d35b634860e4daf0fa7))
+
 ## 1.0.0 (2026-12-16)
 
 ### ✨ New Features
