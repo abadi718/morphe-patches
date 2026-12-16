@@ -1,41 +1,52 @@
-# 👋🧩 Morphe Patches template
+<div align="center">
 
-Template repository for Morphe Patches.
+# 🧩 Abadi718 Morphe Patches
 
-## ❓ About
-
-Patches for apps I like.
-
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
-
-### How to use these patches
-
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/abadi718/morphe-patches
+Custom [Morphe](https://morphe.software) patches for Android apps.
 
 <a href="https://morphe.software/add-source?github=abadi718/morphe-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
-## 🩹 Patches list
+</div>
+
+---
+
+## 📦 Installation
+
+1. Tap **Add to Morphe** above, or manually add this repository URL in **Morphe Manager**:
+   ```text
+   https://github.com/abadi718/morphe-patches
+   ```
+2. Select your target app and apply the patches you want.
+
+> [!NOTE]
+> **Microsoft Teams & Work Accounts:** Non-root patching re-signs the APK with a custom key. Personal accounts work normally, while corporate accounts enforced by **Microsoft Intune / Company Portal** or **Microsoft Authenticator** may reject re-signed APKs.
+
+---
+
+## 🩹 Available Patches
 
 <!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/abadi718/morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0](https://github.com/abadi718/morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**Microsoft Teams**](PATCHES.md#microsoft-teams-commicrosoftteams) | 1 | — | [`com.microsoft.teams`](https://play.google.com/store/apps/details?id=com.microsoft.teams) |
-| 2 | [**XYZ app**](PATCHES.md#xyz-app-comexampleapp) | 1 | `2.0.0`, `1.0.2` | [`com.example.app`](https://play.google.com/store/apps/details?id=com.example.app) |
 <!-- PATCHES_END -->
 
-### 🛠️ Building locally
+---
 
-- Run `./gradlew buildAndroid`
-- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
+## 🛠️ Building Locally
 
-See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+```bash
+./gradlew buildAndroid
+```
+
+The compiled `.mpp` bundle is output to `patches/build/libs/patches-*.mpp` and can be applied with [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) or Morphe Manager.
+
+---
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Licensed under the [GNU General Public License v3.0](LICENSE).
