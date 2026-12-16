@@ -1,3 +1,9 @@
+## [1.1.3](https://github.com/abadi718/morphe-patches/compare/v1.1.2...v1.1.3) (2026-12-16)
+
+### 🐛 Bug Fixes
+
+* stop Teams ringtone audio when silenced ([02db1fd](https://github.com/abadi718/morphe-patches/commit/02db1fdf145727145d312fd3ca9bcaf164606722))
+
 ## [1.1.2](https://github.com/abadi718/morphe-patches/compare/v1.1.1...v1.1.2) (2026-12-16)
 
 ### 🐛 Bug Fixes
